@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloCiclos — Bicicletería Online</title>
+  <meta name="description" content="Tienda online de bicicletas en Buenos Aires. MTB, ruta, e-bike, repuestos y servicio técnico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Ir al contenido principal</a>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>📦 Envíos a todo el país · Retiro en 5 sucursales</span>
+      <a href="admin.html" class="topbar__admin">Panel Admin →</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar" aria-label="Navegación principal">
+    <div class="container navbar__inner">
+      <a href="#hero" class="navbar__logo" aria-label="VeloCiclos — inicio">
+        VELO<span>CICLOS</span>
+      </a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="navbar__links" id="navLinks" role="list">
+        <li><a href="#bicicletas">Bicicletas</a></li>
+        <li><a href="#repuestos">Repuestos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li><a href="#contacto" class="navbar__cta">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero" id="hero" aria-label="Carrusel de productos destacados">
+    <div class="carousel" id="carousel" aria-live="polite">
+      <div class="carousel__track" id="carouselTrack"></div>
+      <button class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Slide anterior">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Siguiente slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Slides del carrusel"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORY STRIP -->
+  <div class="cat-strip">
+    <div class="container cat-strip__inner">
+      <a href="#bicicletas" class="cat-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 18L6 7l6-3 2 5 4 2v7"/><path d="M9 12l3-7"/></svg>
+        Bicicletas
+      </a>
+      <a href="#repuestos" class="cat-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        Repuestos
+      </a>
+      <a href="#servicios" class="cat-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        Servicios
+      </a>
+      <a href="#sucursales" class="cat-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Sucursales
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- BICICLETAS -->
+    <section class="section" id="bicicletas" aria-labelledby="bicicletas-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__header-left">
+            <p class="section__kicker">Catálogo</p>
+            <h2 class="section__title" id="bicicletas-title">Bicicletas</h2>
+          </div>
+          <div class="filter-bar" id="bikeFilters" role="group" aria-label="Filtrar por tipo"></div>
+        </div>
+        <div class="products-grid" id="bikesGrid" aria-label="Catálogo de bicicletas"></div>
+        <p class="empty-msg" id="bikesEmpty" hidden>No hay bicicletas cargadas aún.</p>
+      </div>
+    </section>
+
+    <!-- REPUESTOS -->
+    <section class="section section--alt" id="repuestos" aria-labelledby="repuestos-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__header-left">
+            <p class="section__kicker">Stock permanente</p>
+            <h2 class="section__title" id="repuestos-title">Repuestos y accesorios</h2>
+          </div>
+          <div class="filter-bar" id="partsFilters" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+        <div class="products-grid products-grid--parts" id="partsGrid" aria-label="Catálogo de repuestos"></div>
+        <p class="empty-msg" id="partsEmpty" hidden>No hay repuestos cargados aún.</p>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__header-left">
+            <p class="section__kicker">Taller técnico</p>
+            <h2 class="section__title" id="servicios-title">Servicios de mantenimiento</h2>
+          </div>
+        </div>
+        <p class="section__subtitle reveal" style="margin-bottom:2.5rem;">Seleccioná los servicios y calculá tu presupuesto al instante.</p>
+        <div class="servicios__layout">
+          <div class="servicios-grid reveal" id="serviciosGrid" aria-multiselectable="true"></div>
+          <div class="servicios__summary reveal">
+            <div class="summary-card">
+              <h3 class="summary__title">Tu presupuesto</h3>
+              <ul class="summary__list" id="summaryList" aria-live="polite">
+                <li class="summary__empty">Seleccioná servicios para ver el total</li>
+              </ul>
+              <div class="summary__divider" id="summaryDivider" hidden></div>
+              <div class="summary__total" id="summaryTotal" hidden>
+                <span>Total estimado</span>
+                <span id="totalAmount" aria-live="polite">$0</span>
+              </div>
+              <a href="#" class="btn btn--primary btn--full" id="summaryWhatsapp" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Pedir turno por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUCURSALES -->
+    <section class="section section--alt" id="sucursales" aria-labelledby="sucursales-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <div class="section__header-left">
+            <p class="section__kicker">5 locales</p>
+            <h2 class="section__title" id="sucursales-title">Encontranos</h2>
+          </div>
+        </div>
+        <div class="sucursales__layout">
+          <div class="sucursales__map reveal" id="map" aria-label="Mapa de sucursales"></div>
+          <div class="sucursales__list reveal" id="sucursalesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contacto__inner">
+        <div class="contacto__text reveal">
+          <h2 class="section__title" id="contacto-title">¿Hablamos?</h2>
+          <p>Consultá por stock, precios o turnos. Respondemos en menos de 24 hs.</p>
+        </div>
+        <div class="contacto__actions reveal">
+          <a href="https://wa.me/5491100000000" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="mailto:info@velociclos.com.ar" class="btn btn--primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <a href="#hero" class="footer__logo">VELO<span>CICLOS</span></a>
+      <nav class="footer__nav" aria-label="Links del sitio">
+        <a href="#bicicletas">Bicicletas</a>
+        <a href="#repuestos">Repuestos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sucursales">Sucursales</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="https://wa.me/5491100000000" target="_blank" rel="noopener noreferrer" class="footer__icon" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="mailto:info@velociclos.com.ar" class="footer__icon" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>© 2025 VeloCiclos</span>
+        <span>Buenos Aires, Argentina</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+    <div class="modal">
+      <button class="modal__close" id="modalClose" aria-label="Cerrar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal__img-wrap">
+        <img src="" alt="" id="modalImg" class="modal__img" />
+      </div>
+      <div class="modal__body">
+        <span class="modal__tag" id="modalTag"></span>
+        <h2 class="modal__name" id="modalName"></h2>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__specs" id="modalSpecs"></div>
+        <div class="modal__footer">
+          <p class="modal__price" id="modalPrice"></p>
+          <a href="#" class="btn btn--primary" id="modalWa" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
